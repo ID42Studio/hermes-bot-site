@@ -41,6 +41,34 @@ function downloadControl(locale, asset, label, pageUrl) {
   return `${button(asset.url, label)}<p class="filename">${escapeHtml(asset.name)}</p>`;
 }
 
+function ideaVisual(locale, feature) {
+  const path = (name) => assetPath(locale, name);
+  if (feature.visual === "thread") {
+    return `<figure class="shot">
+              <img src="${path("assets/chat-thread.png")}" width="900" height="526" alt="${escapeHtml(locale.threadAlt)}">
+            </figure>`;
+  }
+  if (feature.visual === "avatar") {
+    return `<figure class="focus">
+              <picture>
+                <source srcset="${path("assets/working-focus.png")}" media="(prefers-reduced-motion: reduce)">
+                <img src="${path("assets/working-focus.gif")}" width="236" height="64" alt="${escapeHtml(locale.workingAlt)}">
+              </picture>
+            </figure>
+            <p class="caption">${escapeHtml(locale.workingCaption)}</p>`;
+  }
+  if (feature.visual === "phone") {
+    return `<figure class="shot phone">
+              <img src="${path("assets/mobile-light.png")}" width="780" height="1688" alt="${escapeHtml(locale.phoneLightAlt)}">
+            </figure>`;
+  }
+  return `<div class="gateway">
+            <p>${escapeHtml(locale.deviceLabel)}</p>
+            <span class="gateway-line" aria-hidden="true"></span>
+            <p>${escapeHtml(locale.gatewayLabel)}</p>
+          </div>`;
+}
+
 function extraLinks(label, assets) {
   const present = assets.filter(Boolean);
   if (present.length === 0) return "";
@@ -135,14 +163,20 @@ export function renderPage(locale, links, { mode, prNumber }) {
     ["android", locale.android, locale.androidDetail, links.androidApk, locale.downloadApk, []],
   ];
 
-  const featureCards = locale.features
-    .map(
-      (feature) => `<article class="card">
-            <h3>${escapeHtml(feature.title)}</h3>
-            <p>${escapeHtml(feature.body)}</p>
-          </article>`,
-    )
-    .join("\n          ");
+  const ideaSections = locale.features
+    .map((feature) => {
+      const reverse = feature.visual === "phone" ? " idea-reverse" : "";
+      return `<section class="idea idea-${feature.visual}${reverse}" aria-labelledby="idea-${feature.visual}">
+          <div class="idea-copy">
+            <h2 id="idea-${feature.visual}">${escapeHtml(feature.title)}</h2>
+            <p class="section-lead">${escapeHtml(feature.body)}</p>
+          </div>
+          <div class="idea-visual">
+            ${ideaVisual(locale, feature)}
+          </div>
+        </section>`;
+    })
+    .join("\n        ");
 
   const platformCards = platforms
     .map(
@@ -168,7 +202,8 @@ export function renderPage(locale, links, { mode, prNumber }) {
       <div class="wrap">
         <section class="hero">
           <h1>${escapeHtml(locale.tagline)}</h1>
-          <p class="lead">${escapeHtml(locale.leadBefore)}<a href="${agentUrl}">Hermes Agent</a>${escapeHtml(locale.leadAfter)}</p>
+          <p class="lead">${escapeHtml(locale.lead)}</p>
+          <p class="support">${escapeHtml(locale.supportBefore)}<a href="${agentUrl}">Hermes Agent</a>${escapeHtml(locale.supportAfter)}</p>
           <div class="actions">
             <a class="button" href="#download">${escapeHtml(locale.download)}</a>
             <a class="button quiet" href="${repositoryUrl}">${escapeHtml(locale.source)}</a>
@@ -185,37 +220,7 @@ export function renderPage(locale, links, { mode, prNumber }) {
           <p class="caption">${escapeHtml(locale.heroCaption)}</p>
         </section>
 
-        <section class="block" aria-labelledby="features-title">
-          <h2 id="features-title">${escapeHtml(locale.featuresTitle)}</h2>
-          <div class="cards">
-          ${featureCards}
-          </div>
-        </section>
-
-        <section class="block" aria-labelledby="working-title">
-          <h2 id="working-title">${escapeHtml(locale.workingTitle)}</h2>
-          <p class="section-lead">${escapeHtml(locale.workingBody)}</p>
-          <figure class="shot">
-            <picture>
-              <source srcset="${assetPath(locale, "assets/working.png")}" media="(prefers-reduced-motion: reduce)">
-              <img src="${assetPath(locale, "assets/working.gif")}" width="960" height="600" alt="${escapeHtml(locale.workingAlt)}">
-            </picture>
-          </figure>
-          <p class="caption">${escapeHtml(locale.workingCaption)}</p>
-        </section>
-
-        <section class="block" aria-labelledby="phone-title">
-          <h2 id="phone-title">${escapeHtml(locale.phoneTitle)}</h2>
-          <p class="section-lead">${escapeHtml(locale.phoneBody)}</p>
-          <div class="phones">
-            <figure class="shot">
-              <img src="${assetPath(locale, "assets/mobile-light.png")}" width="780" height="1688" alt="${escapeHtml(locale.phoneLightAlt)}">
-            </figure>
-            <figure class="shot">
-              <img src="${assetPath(locale, "assets/mobile-drawer.png")}" width="780" height="1688" alt="${escapeHtml(locale.phoneDrawerAlt)}">
-            </figure>
-          </div>
-        </section>
+        ${ideaSections}
 
         <section class="block" id="download" aria-labelledby="download-title">
           <h2 id="download-title">${escapeHtml(locale.platformsTitle)}</h2>
@@ -228,6 +233,15 @@ export function renderPage(locale, links, { mode, prNumber }) {
           ${platformCards}
           </div>
           <p class="note">${escapeHtml(locale.platformsNote)}</p>
+        </section>
+
+        <section class="close" aria-labelledby="close-title">
+          <h2 id="close-title">${escapeHtml(locale.closeTitle)}</h2>
+          <p class="lead">${escapeHtml(locale.closeLead)}</p>
+          <div class="actions close-actions">
+            <a class="button" href="#download">${escapeHtml(locale.download)}</a>
+            <a class="button quiet" href="${repositoryUrl}">${escapeHtml(locale.source)}</a>
+          </div>
         </section>
       </div>
     </main>

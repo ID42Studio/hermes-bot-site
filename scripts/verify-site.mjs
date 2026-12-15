@@ -31,8 +31,9 @@ export function assertSite(root, { mode, prNumber } = {}) {
   }
   for (const name of [
     "assets/hero.png",
-    "assets/working.gif",
-    "assets/working.png",
+    "assets/chat-thread.png",
+    "assets/working-focus.gif",
+    "assets/working-focus.png",
     "assets/mobile-light.png",
     "assets/mobile-drawer.png",
     "assets/icon.png",
@@ -83,7 +84,7 @@ function documentIssues(text, rel, { mode, originBase, root }) {
     issues.push(`${rel} missing reduced-motion still`);
   }
   if (rel !== "404.html") {
-    if (!text.includes("assets/working.gif") && !text.includes("../assets/working.gif")) {
+    if (!text.includes("assets/working-focus.gif") && !text.includes("../assets/working-focus.gif")) {
       issues.push(`${rel} missing working animation`);
     }
     if (!text.includes("Fale com os seus bots.") && !text.includes("Talk with your bots.")) {

@@ -26,10 +26,14 @@ test("production and preview builds stay relative, bilingual, and static", async
     const english = await readFile(join(production.outDir, "en/index.html"), "utf8");
     assert.match(home, /lang="pt-BR"/);
     assert.match(home, /Fale com os seus bots\./);
+    assert.match(home, /No desktop e no Android, numa tela quieta\./);
     assert.match(home, /src="assets\/hero\.png"/);
+    assert.match(home, /src="assets\/chat-thread\.png"/);
+    assert.match(home, /id="close-title"/);
     assert.match(home, /href="en\/"/);
     assert.match(english, /lang="en"/);
     assert.match(english, /Talk with your bots\./);
+    assert.match(english, /On desktop and Android, on one quiet screen\./);
     assert.match(english, /src="\.\.\/assets\/hero\.png"/);
     assert.match(english, /href="\.\.\/"/);
     assert.match(home, /prefers-reduced-motion: reduce/);
@@ -48,7 +52,7 @@ test("production and preview builds stay relative, bilingual, and static", async
       previewHome,
       /https:\/\/id42studio\.github\.io\/hermes-bot-site\/pr-preview\/pr-12\//,
     );
-    assert.match(previewHome, /src="assets\/working\.gif"/);
+    assert.match(previewHome, /src="assets\/working-focus\.gif"/);
     assert.doesNotMatch(previewHome, /https:\/\/id42studio\.github\.io\/hermes-bot-site\/en\//);
   } finally {
     await rm(parent, { recursive: true, force: true });
