@@ -59,9 +59,11 @@ test("the publisher checks out main, validates the artifact and comments with bo
   assert.match(preview, /pull_request_target:\s*\n\s*types:\s*\[closed\]/);
 });
 
-test("production publish keeps pr-preview and only runs from main", () => {
+test("production publish keeps pr-preview, reruns on a schedule, and only runs from main", () => {
   const pages = workflow("pages.yml");
   assert.match(pages, /branches:\s*\[main\]/);
+  assert.match(pages, /schedule:/);
+  assert.match(pages, /cron:\s*"17 \* \* \* \*"/);
   assert.match(pages, /github\.ref == 'refs\/heads\/main'/);
   assert.match(pages, /clean-exclude:\s*pr-preview\//);
   assert.match(pages, /clean:\s*true/);

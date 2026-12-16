@@ -3,6 +3,10 @@ name: Pages
 on:
   push:
     branches: [main]
+  # Re-read the latest Hermes Bot release into the static page.
+  # GitHub may start this later than the cron time.
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
